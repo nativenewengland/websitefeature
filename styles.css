@@ -81,15 +81,32 @@ nav a:hover { text-decoration: underline; }
 label { display: grid; gap: .25rem; font-weight: 650; font-size: .9rem; }
 .field-label span { font-weight: 450; }
 .field-control { position: relative; min-width: 0; }
-.field-control > .glyph {
+.field-control > .glyph,
+.field-control:has(> select)::after {
   position: absolute;
-  inset-inline-start: .55rem;
   top: 50%;
-  transform: translateY(-50%);
   pointer-events: none;
 }
+.field-control > .glyph {
+  inset-inline-start: .55rem;
+  transform: translateY(-50%);
+}
+.field-control:has(> select)::after {
+  content: "";
+  inset-inline-end: .8rem;
+  width: .42rem;
+  height: .42rem;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-70%) rotate(45deg);
+}
 .field-control > :is(input, select) { padding-inline-start: 2rem; }
-.search button { gap: .5rem; }
+.field-control > select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 1.85rem;
+}
+.search button { min-height: 2.8rem; gap: .5rem; }
 input, select {
   width: 100%;
   min-width: 0;
@@ -163,13 +180,19 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; background:
   }
   .hero h1 { max-width: 82%; }
   .hero p { max-width: 73%; }
+  .search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comparison { grid-template-columns: 1fr; }
   .referral-banner { grid-template-columns: 1fr 1fr; }
   .referral-banner > div { grid-column: 1 / -1; }
 }
-@media (max-width: 31rem) {
-  .search, .referral-banner { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 34rem) {
   .search { padding: .8rem; }
+  .search > :is(label:has(#origin, #destination, select[name="crate"]), button) {
+    grid-column: 1 / -1;
+  }
+  .search :is(input, select) { font-size: 1rem; }
+}
+@media (max-width: 31rem) {
   .referral-banner { grid-template-columns: 1fr; }
   .service-art { width: 2.1rem; min-height: 2.4rem; margin-right: .35rem; }
 }
