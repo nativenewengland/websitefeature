@@ -4,6 +4,7 @@ const destination = travelForm.elements.destination;
 const partnerCode = document.querySelector('#partner-code');
 const comparisonStatus = document.querySelector('#comparison-status');
 const cabinStatus = document.querySelector('#cabin-status');
+const cabinStatusIcon = document.querySelector('#cabin-status-icon');
 const cabinDetail = document.querySelector('#cabin-detail');
 const petDetail = document.querySelector('#pet-detail');
 const bookingStatus = document.querySelector('#booking-status');
@@ -31,6 +32,8 @@ function refreshComparison() {
   const [status, detail] = cabinExamples[crate];
   comparisonStatus.textContent = `Example comparison for ${origin.value} to ${destination.value}`;
   cabinStatus.textContent = status;
+  const statusIcon = { small: 'check', unknown: 'crate' }[crate] ?? 'alert';
+  cabinStatusIcon.setAttribute('href', `#icon-${statusIcon}`);
   cabinDetail.textContent = detail;
   bookingStatus.textContent = crate === 'large' || crate === 'medium'
     ? 'Standard cabin booking unavailable in this example'
