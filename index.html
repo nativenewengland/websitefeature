@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore sample pet travel options and the Pet Pros Services referral program.">
+  <title>Pet Travel | Pet Pros Services</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./widget.js" defer></script>
+</head>
+<body>
+  <div class="preview"><strong>Concept preview</strong> · Illustrative prices and availability</div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#travel"><span class="paw" aria-hidden="true">🐾</span> Pet Pros Services</a>
+      <nav aria-label="Main navigation"><a href="#travel">Pet travel</a><a href="#how">How it works</a><a href="#referrals">Refer &amp; earn</a></nav>
+    </div>
+  </header>
+  <main id="travel">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-copy">
+        <h1 id="headline">Find a way to bring your pet along</h1>
+        <p>Explore travel options and prepare a personalized quote request.</p>
+      </div>
+    </section>
+    <div class="wrap content">
+      <form id="travel-form" class="search" aria-label="Compare pet travel options">
+        <label>From<select id="origin" name="origin" required><option value="ATL">Atlanta, GA (ATL)</option><option value="MCO">Orlando, FL (MCO)</option><option value="BOS">Boston, MA (BOS)</option><option value="JFK">New York, NY (JFK)</option><option value="LAX">Los Angeles, CA (LAX)</option></select></label>
+        <label>To<select id="destination" name="destination" required><option value="MCO">Orlando, FL (MCO)</option><option value="ATL">Atlanta, GA (ATL)</option><option value="BOS">Boston, MA (BOS)</option><option value="JFK">New York, NY (JFK)</option><option value="LAX">Los Angeles, CA (LAX)</option></select></label>
+        <label>Pet<select name="pet"><option>Dog</option><option>Cat</option><option>Other</option></select></label>
+        <label for="weight"><span class="field-label">Pet weight <span>(lb)</span></span><input id="weight" name="weight" type="number" min="0.1" step="0.1" value="25" required></label>
+        <label>Travel crate<select name="crate"><option value="large">30 × 20 × 22 in</option><option value="medium">24 × 16 × 16 in</option><option value="small">18 × 11 × 11 in</option><option value="unknown">Not sure yet</option></select></label>
+        <button type="submit">Compare options</button>
+      </form>
+      <p class="route" id="comparison-status" role="status"></p>
+      <section class="comparison" aria-label="Travel comparison">
+        <article class="card standard">
+          <div class="card-title"><span class="icon" aria-hidden="true">✈</span><div><h2>Standard airline cabin</h2><p>Carry-on carrier scenario</p></div></div>
+          <p class="alert" id="cabin-status">Under-seat carrier requirements not met in this example</p>
+          <p id="cabin-detail">The selected crate is larger than the compact carrier in this demo.</p>
+          <p id="pet-detail">A 25 lb dog needs an individual eligibility check.</p>
+          <p class="booking" id="booking-status">Standard cabin booking unavailable in this example</p>
+          <p class="card-note">Cargo or another travel arrangement may be possible.</p>
+        </article>
+        <article class="card assisted">
+          <div class="card-title"><span class="icon paw" aria-hidden="true">🐾</span><div><h2>Pet Pros assisted travel</h2><p class="badge">Explore assisted travel options</p></div></div>
+          <div class="price"><div><strong>$3,900</strong><del>$6,500</del></div><span class="saving">Illustrative saving $2,600</span></div>
+          <p class="price-note">Example only · Same-service promotional comparison</p>
+          <p class="review">Pet Pros Services confirms the route, airline approval and final quote.</p>
+          <button type="button" id="quote-button" class="full">Request my confirmed quote</button>
+          <p class="card-note">Cabin placement is subject to airline and route approval.</p>
+        </article>
+      </section>
+      <aside class="referral-banner" aria-labelledby="referral-banner-title">
+        <div><h2 id="referral-banner-title">Know someone moving with a pet?</h2><p>Earn a commission on qualifying bookings through your referral code.</p></div>
+        <a class="button" href="#referrals">Become a referral partner</a>
+        <label><span class="field-label">Partner code <span>(optional)</span></span><input id="partner-code" type="text" maxlength="80" autocomplete="off"></label>
+      </aside>
+      <p class="disclaimer">Demo prices are illustrative. Carrier rules and availability must be verified.</p>
+      <section class="how" id="how">
+        <h2>How it works</h2>
+        <ol><li>Choose a route and enter your pet’s travel details.</li><li>Compare the example options and review your trip summary.</li><li>Contact Pet Pros Services to confirm availability and pricing.</li></ol>
+      </section>
+      <section class="referrals" id="referrals" aria-labelledby="referral-title">
+        <div class="referral-heading"><h2 id="referral-title">Refer a client. Earn a commission.</h2><p>Partner referral commissions</p></div>
+        <table>
+          <thead><tr><th scope="col">Qualifying service</th><th scope="col">Your commission</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><span class="service-art art-vip" aria-hidden="true">✈</span>VIP international in-cabin travel</th><td>$300</td></tr>
+            <tr><th scope="row"><span class="service-art art-domestic" aria-hidden="true">🐾</span>Domestic pet travel</th><td>$200</td></tr>
+            <tr><th scope="row"><span class="service-art art-relocation" aria-hidden="true">⌂</span>Full relocation</th><td>$300</td></tr>
+            <tr><th scope="row"><span class="service-art art-peaceful" aria-hidden="true">♡</span><span>Peaceful Paws Transportation<small>By flight or ground</small></span></th><td>$100</td></tr>
+            <tr><th scope="row"><span class="service-art art-home" aria-hidden="true">⌂</span>Pet home care</th><td>$30</td></tr>
+            <tr><th scope="row"><span class="service-art art-hotel" aria-hidden="true">♧</span>Hotel pet care</th><td>$25</td></tr>
+          </tbody>
+        </table>
+        <p>Commissions are referral payouts. Pet Pros Services quotes client prices separately. Call to confirm qualifying services and payout terms.</p>
+        <a class="button" href="tel:+18889738748">Call about becoming a partner</a>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><strong>Pet Pros Services</strong><a href="tel:+18889738748">1-888-973-8748</a><a href="https://petprosservices.com/">petprosservices.com</a></div></footer>
+  <dialog id="quote-dialog" aria-labelledby="quote-title">
+    <form method="dialog"><button class="close" aria-label="Close quote summary" autofocus>×</button></form>
+    <h2 id="quote-title">Your quote request summary</h2>
+    <p>Share these details with Pet Pros Services to request a confirmed quote.</p>
+    <pre id="quote-summary"></pre>
+    <div class="quote-actions"><button type="button" id="copy-summary">Copy trip details</button><a class="button" href="tel:+18889738748">Call 1-888-973-8748</a></div>
+    <p id="copy-status" role="status"></p>
+  </dialog>
+</body>
+</html>
